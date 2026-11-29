@@ -194,7 +194,7 @@ follow_focused_output = true
 enabled = []
 
 [shell]
-avatar_path = "/home/simon/HDD/wallpapers/GANOO.png"
+avatar_path = "/home/simon/hdd/wallpapers/GANOO.png"
 clipboard_enabled = false
 font_family = "Noto Sans"
 offline_mode = true
@@ -285,23 +285,23 @@ source = "builtin"
 wallpaper_scheme = "soft"
 
 [wallpaper]
-directory = "/home/simon/HDD/wallpapers"
+directory = "/home/simon/hdd/wallpapers"
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/simon/HDD/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
+    path = "/home/simon/hdd/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
 
     [wallpaper.last]
-    path = "/home/simon/HDD/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
+    path = "/home/simon/hdd/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/simon/HDD/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
+    path = "/home/simon/hdd/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/simon/HDD/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
+    path = "/home/simon/hdd/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/simon/HDD/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
+    path = "/home/simon/hdd/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
 
 [weather]
 enabled = false
