@@ -14,6 +14,8 @@ application/x-extension-xhtml=librewolf.desktop;
 application/x-extension-xht=librewolf.desktop;
 x-scheme-handler/http=librewolf.desktop;
 application/json=nvim.desktop;
+image/x-sony-arw=org.geeqie.Geeqie.desktop;
+image/tiff=org.geeqie.Geeqie.desktop;
 
 [Default Applications]
 image/jpeg=imv-dir.desktop
@@ -32,4 +34,5 @@ application/x-extension-xhtml=librewolf.desktop
 application/x-extension-xht=librewolf.desktop
 text/html=librewolf.desktop
 x-scheme-handler/slack=slack.desktop
-inode/directory=pcmanfm.desktop
+image/x-sony-arw=org.geeqie.Geeqie.desktop
+image/tiff=org.geeqie.Geeqie.desktop
