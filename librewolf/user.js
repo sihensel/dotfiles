@@ -123,3 +123,6 @@ user_pref("browser.translations.enable", false);
 user_pref("full-screen-api.transition-duration.enter, "0 0");
 user_pref("full-screen-api.transition-duration.leave, "0 0");
 user_pref("full-screen-api.warning.delay, "1");
+
+// disable the pop-up when highlight text in a PDF file
+user_pref("pdfjs.enableHighlightFloatingButton", false);
