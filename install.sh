@@ -54,7 +54,7 @@ fi
 
 cd ~/.config || exit 1
 
-for i in alacritty fontconfig ghostty imv mango mpd noctalia nvim rmpc rofi xdg-desktop-portal yazi mimeapps.list user-dirs.conf user-dirs.dirs
+for i in alacritty fontconfig foot ghostty imv mango mpd noctalia nvim rmpc rofi xdg-desktop-portal yazi mimeapps.list user-dirs.conf user-dirs.dirs
 do
     if [ -d "$i" ] || [ -f "$i" ]; then
         rm -rf "$i"
