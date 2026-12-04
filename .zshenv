@@ -12,7 +12,7 @@ export LC_MESSAGES="en_US.UTF-8"
 export VISUAL="nvim"
 export EDITOR="nvim"
 export SUDO_EDITOR="nvim"
-export TERMINAL="ghostty"
+export TERMINAL="foot"
 export BROWSER="librewolf"
 export READER="$BROWSER"
 
