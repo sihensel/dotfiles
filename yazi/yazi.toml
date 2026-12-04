@@ -1,5 +1,5 @@
 # Install the following dependencies
-# pac -Syu --needed file ttf-roboto-mono-nerd  ffmpeg 7zip jq poppler fd ripgrep fzf imagemagick resvg wl-clipboard
+# pac -Syu --needed file ttf-roboto-mono-nerd ffmpeg 7zip jq poppler fd ripgrep fzf imagemagick resvg wl-clipboard
 
 [mgr]
 sort_by = "natural"
