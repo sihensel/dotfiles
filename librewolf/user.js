@@ -19,11 +19,11 @@ user_pref("browser.compactmode.show", true);
 user_pref("browser.nova.enabled", false)
 user_pref("browser.quitShortcut.disabled", false);
 user_pref("browser.uidensity", 1);
-user_pref("generate.autoScroll", true);
+user_pref("general.autoScroll", true);
 user_pref("media.videocontrols.picture-in-picture.video-toggle.enabled", false);
 user_pref("middlemouse.paste", false);
 user_pref("widget.non-native-theme.scrollbar.size", 18);
-// user_pref("layout.css.devPixelsPerPx", 1.1)      // UI scaling
+user_pref("layout.css.devPixelsPerPx", 1.1)      // UI scaling
 
 // turn off the AI nonsense
 user_pref("browser.ml.enable", false);
