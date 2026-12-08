@@ -1,4 +1,4 @@
-# set PATH, make sure all entires are unique
+# set PATH,typeset makes sure all entires are unique
 typeset -U path PATH
 path=(~/.local/bin $path)
 path=(/usr/share/git/diff-highlight $path)
@@ -48,6 +48,10 @@ export GTK_THEME="Adwaita:dark"
 export XCURSOR_SIZE=24
 export XCURSOR_THEME="Adwaita"
 
+# proton
 export WLR_RENDERER="vulkan"
 export SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS=0
 export PROTON_ENABLE_WAYLAND=1
+
+# tell fzf to use fd instead of find
+export FZF_ALT_C_COMMAND='fd --type d'
