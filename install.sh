@@ -62,8 +62,8 @@ do
     ln -sf "$dot_dir"/"$i" "$i"
 done
 
-# create MPD playlists directory
-mkdir -p ~/.config/mpd/playlists
+# state directory for mpd
+mkdir -p ~/.local/state/mpd
 
 # wrap up
 unset "$dot_dir"
