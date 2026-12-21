@@ -3,7 +3,6 @@ local cmd = vim.cmd
 local g = vim.g
 local opt = vim.opt
 
-
 -- general settings
 g.mapleader = "\\"
 g.maplocalleader = "\\"

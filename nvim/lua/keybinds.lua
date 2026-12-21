@@ -33,5 +33,5 @@ vim.keymap.set("n", "<leader>b", function()
         vim.notify("No file open in current buffer", vim.log.levels.WARN)
         return
     end
-    vim.ui.open(current_file, { cmd = { "librewolf", "--" } })
-end, { desc = "Open current file in browser (Librewolf)" })
+    vim.ui.open(current_file, { cmd = { os.getenv("BROWSER"), "--" } })
+end, { desc = "Open current file in browser" })

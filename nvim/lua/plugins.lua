@@ -27,7 +27,7 @@ local plugin_spec = {
                 contrast = "hard",
                 transparent_mode = true,
                 overrides = {
-                    CursorLine = { bg = "#282828" },
+                    CursorLine = { bg = "#32302f" },
                     CursorLineNr = { bold = true },
                     DiagnosticUnderlineError = { underline = true, sp = "#fb4934" },
                     DiagnosticUnderlineWarn = { underline = true, sp = "#fabd2f" },
@@ -74,7 +74,9 @@ local plugin_spec = {
                 "python",
                 "rasi",
                 "regex",
+                "sql",
                 "terraform",
+                "toml",
                 "xml",
                 "yaml",
                 "zsh",
@@ -273,6 +275,7 @@ local plugin_spec = {
                 "clangd",
                 "gopls",
                 "lua_ls",
+                "shuck",
             },
         },
     },
@@ -284,8 +287,8 @@ local plugin_spec = {
         opts = {
             keymap = {
                 preset = 'default',
-                ['<Tab>'] = { 'select_next', 'fallback' },
-                ['<S-Tab>'] = { 'select_prev', 'fallback' },
+                ['<C-j>'] = { 'select_next', 'fallback' },
+                ['<C-k>'] = { 'select_prev', 'fallback' },
                 ['<Enter>'] = { 'accept', 'fallback' },
             },
             completion = {
@@ -311,19 +314,43 @@ local plugin_spec = {
             },
             fuzzy = {
                 sorts = {
-                    'exact',
                     'score',
+                    'exact',
                     'sort_text',
                 },
             },
             sources = {
                 default = { 'lsp', 'path', 'buffer' },
+                providers = {
+                    cmdline = {
+                        -- when typing a command, only show when the keyword is 3 characters or longer
+                        -- https://cmp.saghen.dev/modes/cmdline.html#enter-keymap
+                        min_keyword_length = function(ctx)
+                            if ctx.mode == 'cmdline' and string.find(ctx.line, ' ') == nil then return 3 end
+                            return 0
+                        end
+                    },
+                },
             },
             cmdline = {
+                enabled = true,
+                keymap = {
+                    preset = 'cmdline',
+                    ['<C-j>'] = { 'select_next', 'fallback' },
+                    ['<C-k>'] = { 'select_prev', 'fallback' },
+                    ['<Enter>'] = { 'accept', 'fallback' },
+                },
                 completion = {
+                    menu = {
+                        -- only show auto complete menu when typing commands
+                        -- https://cmp.saghen.dev/modes/cmdline.html#show-menu-automatically
+                        auto_show = function(ctx)
+                            return vim.fn.getcmdtype() == ':'
+                        end,
+                    },
                     list = {
                         selection = {
-                            preselect = false,
+                            preselect = true,
                             auto_insert = true,
                         },
                     },
