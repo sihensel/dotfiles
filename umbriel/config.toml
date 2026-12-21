@@ -1,0 +1,455 @@
+# ==============================================================================
+# General https://docs.noctalia.dev/umbriel/configuration/
+# umbriel config validate
+
+[general]
+autostart = ["noctalia"]
+mod_key = "Super"
+xwayland = true
+xwayland_native_resolution = true
+xwayland_xsettings = true
+# xwayland_primary_output = "DP-3"
+nvidia_sync_workaround = false
+show_cheatsheet = false
+attach_modal_dialogs = true
+focus_on_activate = true
+honor_restored_maximize = false
+
+[environment]
+GTK_THEME = "Adwaita:dark"
+MOZ_ENABLE_WAYLAND = "1"
+PROTON_ENABLE_WAYLAND = "1"
+QT_QPA_PLATFORM = "wayland"
+QT_STYLE_OVERRIDE = "gtk3"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+SDL_VIDEODRIVER = "wayland"
+SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS = "0"
+# XDG_CURRENT_DESKTOP = "umbriel"
+# XDG_SESSION_DESKTOP = "umbriel"
+# XDG_SESSION_TYPE = "wayland"
+
+[screencast]
+disable_dynamic_confirmation = false
+
+# [screenshot]
+# region_modifier = "none"
+# region_border_width = 2.0
+# region_dim_opacity = 0.52
+# show_region_hint = true
+# show_region_dimensions = true
+# freeze_screen = true
+# confirm_region = true
+# path = "~/screenshot-%Y-%m-%d_%H%M%S.png"
+# save_to_file = true
+# copy_to_clipboard = false
+
+# ==============================================================================
+# Outputs https://docs.noctalia.dev/umbriel/outputs/
+# umbriel outputs
+
+[output.eDP-1]
+workspaces = 9
+# workspace_axis = "horizontal"
+workspace_axis = "vertical"
+position = [-1920, 0]
+mode = "1920x1080@60"
+
+[output.DP-3]
+workspaces = 9
+# workspace_axis = "horizontal"
+workspace_axis = "vertical"
+focus_at_startup = true
+position = [0, 0]
+mode = "2560x1440@59.951"
+
+[output.HDMI-A-1]
+workspaces = 9
+# workspace_axis = "horizontal"
+workspace_axis = "vertical"
+position = [-1920, 0]
+mode = "1920x1080@60"
+
+# ==============================================================================
+# Workspaces https://docs.noctalia.dev/umbriel/workspaces/
+# umbriel workspaces
+
+[workspaces]
+back_and_forth = false
+empty_above = false
+# skip_empty = false
+cross_output_switch = "focus"
+
+# ==============================================================================
+# Input https://docs.noctalia.dev/umbriel/input/
+
+[input]
+x11_input_allow = false
+tiled_edge_resize = false
+
+[input.keyboard]
+layout = "us"
+variant = "altgr-intl"
+options = "caps:none"
+numlock_toggle = false
+repeat_rate = 70
+repeat_delay = 300
+
+[input.focus]
+follows_mouse = "off"
+hover_raises = false
+
+[input.touchpad]
+tap = true
+tap_and_drag = true
+drag_lock = "sticky"
+left_handed = false
+natural_scroll = false
+disable_while_typing = true
+disable_on_external_mouse = false
+scroll_method = "two_finger"
+click_method = "clickfinger"
+
+[input.mouse]
+natural_scroll = false
+left_handed = false
+sensitivity = -0.7
+
+[input.cursor]
+theme = "Adwaita"
+size = 24
+hardware_cursor = true
+follows_focus = true
+hide_when_typing = false
+
+# ==============================================================================
+# Keybinds https://docs.noctalia.dev/umbriel/keybinds/
+# Actions  https://docs.noctalia.dev/umbriel/actions/
+
+[keybinds]
+# Applications and session
+"Mod+Shift+R" = { action = "config-reload", repeat = false }
+"Mod+Shift+Q" = "session-quit"
+"Mod+C" = { action = "window-close", repeat = false }
+"Mod+Return" = { action = "spawn foot", repeat = false }
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+F12" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+B" = { action = "spawn brave --force-device-scale-factor=1.1", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
+
+# Media
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Focus and movement
+"Mod+J" = { action = "window-focus-next", repeat = false }
+"Mod+K" = { action = "window-focus-previous", repeat = false }
+"Mod+Shift+J" = { action = "window-swap-next", repeat = false }
+"Mod+Shift+K" = { action = "window-swap-previous", repeat = false }
+
+"Mod+Ctrl+J" = { action = "output-focus-next", repeat = false }
+"Mod+Ctrl+K" = { action = "output-focus-previous", repeat = false }
+"Mod+O" = { action = "window-move-to-output-next", repeat = false }
+"Mod+Shift+O" = { action = "window-move-to-output-previous", repeat = false }
+
+# Master layout specifc settings
+"Mod+N" = { action = "layout-master-count-increase", repeat = false }
+"Mod+Shift+N" = { action = "layout-master-count-decrease", repeat = false }
+
+# Window state and layout
+"Mod+Shift+Space" = { action = "window-toggle-floating", repeat = false }
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+R" = { action = "window-cycle-primary-extent", repeat = false }
+
+"Mod+Shift+Right" = "window-modify-width-right +0.05"
+"Mod+Shift+Left" = "window-modify-width-right -0.05"
+"Mod+Shift+Up" = "window-modify-height-down +0.05"
+"Mod+Shift+Down" = "window-modify-height-down -0.05"
+
+# Scrolling layout specifc settings
+# "Mod+Comma" = "window-consume-left"
+# "Mod+Period" = "window-consume-right"
+# "Mod+Ctrl+Comma" = "window-consume-from-left"
+# "Mod+Ctrl+Period" = "window-consume-from-right"
+# "Mod+WheelUp" = "window-focus-left"
+# "Mod+WheelDown" = "window-focus-right"
+"Mod+P" = { action = "workspace-set-layout toggle master scrolling", repeat = false }
+
+# Magnify the output under the pointer, following it.
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+# "Mod+Tab" = { action = "window-switcher-open", repeat = false }
+
+# Screenshots
+"Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+# "Print" = { action = "screenshot-output", repeat = false }
+# "Shift+Print" = { action = "screenshot-region", repeat = false }
+# "Ctrl+Shift+Print" = { action = "screenshot-window", repeat = false }
+
+# Workspaces
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "window-move-to-workspace --index 1"
+"Mod+Shift+2" = "window-move-to-workspace --index 2"
+"Mod+Shift+3" = "window-move-to-workspace --index 3"
+"Mod+Shift+4" = "window-move-to-workspace --index 4"
+"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+6" = "window-move-to-workspace --index 6"
+"Mod+Shift+7" = "window-move-to-workspace --index 7"
+"Mod+Shift+8" = "window-move-to-workspace --index 8"
+"Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+# ==============================================================================
+# Layout https://docs.noctalia.dev/umbriel/layout/
+
+[layout]
+mode = "master"     # scrolling | dwindle | master | stacking
+extent_presets = [0.5, 0.65]
+gap = 20
+client_maximize = "edges"
+new_exits_fullscreen = ["all"]
+
+[layout.struts]
+left = 0
+right = 0
+top = 0
+bottom = 0
+
+[layout.stacking]
+drop_zones = true
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_on_overview_select = true
+center_underfull_strip = true
+center_focused = "never"
+scroll_step = 60
+
+[layout.master]
+position = "left"
+default_width_fraction = 0.5
+new_on_top = false
+new_becomes_master = false
+
+# ==============================================================================
+# Overview https://docs.noctalia.dev/umbriel/workspaces-overview/
+
+[overview]
+zoom = 0.5
+scroll_factor_horizontal = 1.0
+scroll_factor_vertical = 1.0
+background_blur = true
+workspace_wallpaper = true
+shortcuts = true
+shortcut_keys = "1234567890"
+titles = true
+close_buttons = false
+right_button_pan = false
+
+# [overview.switcher]
+# style = "grid"
+# mru = false
+# show_caption = true
+# show_count = true
+# show_app_icon = true
+# colorize_icons = false
+# show_all_outputs = true
+# current_workspace_only = false
+
+# ==============================================================================
+# Window rules https://docs.noctalia.dev/umbriel/window-rules/
+# umbriel windows
+
+[[window_rule]]
+blur = true
+blur_ignore_alpha = 0.01
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.Noctalia$"
+default_floating = true
+default_floating_size_px = { width = 1020, height = 900 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielSharePicker$"
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = "^dev.noctalia.UmbrielShortcuts$"
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = "^(Picture-in-Picture|Picture in picture)$"
+default_floating = true
+default_maximize = false
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+
+[[window_rule]]
+match.title = "^notificationtoasts_.+_desktop"
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+
+[[window_rule]]
+match.app_id = "^steam_app_.*$"
+confine_pointer = true      # keep mouse pointer inside the game window
+background_render = true
+
+[[window_rule]]
+match.app_id = "^org.keepassxc.KeePassXC$"
+block_capture = true
+
+[[window_rule]]
+match.app_id = ["^brave-browser$", "^librewolf$"]
+windowed_fullscreen = true
+
+[[window_rule]]
+match.is_cast_target = true
+border_color_focused = "#40C057FF"
+border_color_unfocused = "#40C057FF"
+
+# ==============================================================================
+# Layer rules https://docs.noctalia.dev/umbriel/layer-rules/
+# umbriel layers
+
+[[layer_rule]]
+match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd|desktop-widget-[^\"]*)$"
+blur = true
+blur_ignore_alpha = 0.4
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$"
+blur_optimized = false
+
+[[layer_rule]]
+match.namespace = "^noctalia-notification$"
+block_capture = true
+
+# ==============================================================================
+# Appearance https://docs.noctalia.dev/umbriel/appearance/
+
+[appearance]
+prefer_no_csd = true
+border_width = 2
+outer_border_width = 0
+corner_radius = 10
+# corner_shape = "smooth"
+drag_opacity = 0.75
+opaque_fullscreen = true
+
+[appearance.blur]
+enabled = false
+client_requests = true
+optimized = true
+passes = 1
+radius = 3
+noise = 0.02
+brightness = 0.9
+contrast = 0.9
+saturation = 0.8
+
+[appearance.shadow]
+enabled = true
+softness = 10
+offset_x = 4
+offset_y = 4
+
+[appearance.title_bar]
+mode = "off"
+
+[colors]
+background = "#282828FF"
+text_primary = "#FBF1C7FF"
+text_muted = "#EBDBB2FF"
+accent_primary = "#7AA3FFFF"
+accent_secondary = "#F5C96BFF"
+warning = "#F5C96BFF"
+error = "#FF6B6BFF"
+insert_hint = "#8EC07CFF"
+backdrop = "#000000FF"
+shadow = "#0000007F"
+
+[colors.border]
+focused = "#FE8019FF"
+unfocused = "#282828FF"
+outer = "#1D2021FF"
+
+[colors.overview]
+background_tint = "#10101430"
+workspace_background = "#00000044"
+badge = "#FABD2FFF"
+
+
+# ==============================================================================
+# Animation https://docs.noctalia.dev/umbriel/animation/
+
+[animation]
+enabled = true
+duration_ms = 250
+curve = "easeout"
+
+[animation.windows_in]
+enabled = true
+curve = "spring:1,900"
+style = "popin"
+scale = 0.5
+
+[animation.windows_out]
+enabled = true
+curve = "spring:1,1400"
+style = "popin"
+scale = 0.8
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,800"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,900"
+
+[animation.windows_opacity]
+enabled = true
+curve = "spring:1,900"
+
+[animation.workspaces]
+style = "slide"
+enabled = true
+curve = "spring:1,800"
+
+[animation.overview]
+enabled = true
+curve = "spring:1,800"
+workspace_curve = "spring:1,1000"
+
+[animation.dialogs]
+enabled = true
+dim = 0.3
+
+[animation.border]
+enabled = true
+curve = "spring:1,900"
+
+[animation.dim_unfocused]
+enabled = true
+dim = 0.0
+
+[animation.layers]
+enabled = false

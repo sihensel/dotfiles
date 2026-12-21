@@ -104,6 +104,7 @@ fi
 
 # enable auto completions
 (( $+commands[kubectl] )) && source <(kubectl completion zsh)
+(( $+commands[umbriel] )) && source <(umbriel completions zsh)
 
 # enable FZF support, default keybinds: CTRL + T, CTRL + R, ALt + C
 (( $+commands[fzf] )) && source <(fzf --zsh)
