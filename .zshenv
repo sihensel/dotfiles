@@ -2,7 +2,7 @@
 typeset -U path PATH
 path=(/usr/share/git/diff-highlight $path)
 path=($HOME/go/bin $path)
-path=(~/.local/bin $path)
+path=($HOME/.local/bin $path)
 export PATH
 
 export LANG="en_US.UTF-8"
