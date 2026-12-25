@@ -9,7 +9,7 @@ setopt no_flow_control
 stty -ixon 2>/dev/null
 
 # history
-HISTFILE=~/.zsh-history
+HISTFILE="$HOME/.zsh-history"
 HISTSIZE=10000
 SAVEHIST=10000
 setopt hist_ignore_all_dups
@@ -19,7 +19,7 @@ setopt hist_verify
 
 # configure completion
 # https://thevaluable.dev/zsh-completion-guide-examples/
-zstyle :compinstall filename '${HOME}/.zshrc'
+zstyle :compinstall filename "$HOME/.zshrc"
 zstyle ':completion:*:descriptions' format '%U%B%d%b%u'
 zstyle ':completion:*:warnings' format '%BSorry, no matches for: %d%b'
 
@@ -99,8 +99,9 @@ fi
 # ALIASES AND AUTOCOMPLETION
 #------------------------------------------------------------------------------
 
-# enable kubectl auto completion
+# enable auto completions
 (( $+commands[kubectl] )) && source <(kubectl completion zsh)
+(( $+commands[umbriel] )) && source <(umbriel completions zsh)
 
 # enable FZF support, default keybinds: CTRL + T, CTRL + R, ALt + C
 (( $+commands[fzf] )) && source <(fzf --zsh)
@@ -109,10 +110,10 @@ bindkey -r '\ec'
 bindkey '^G' fzf-cd-widget
 
 # import aliases
-[[ -f ~/.zsh-alias ]] && source ~/.zsh-alias
+[[ -f "$HOME/.zsh-alias" ]] && source "$HOME/.zsh-alias"
 
 # load work setup if available
-[[ -f ~/.zsh-alias ]] && source ~/.zsh-work
+[[ -f "$HOME/.zsh-alias" ]] && source "$HOME/.zsh-work"
 
 # Load syntax highlighting; should be last
 [[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

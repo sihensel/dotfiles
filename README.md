@@ -1,4 +1,4 @@
-# Welcome ~/
+# Welcome $HOME
 
 This repository contains my personal Linux dotfiles. \
 They are often (speak: all the time) a work in progress and may or may not work for you.
@@ -49,7 +49,7 @@ fd ripgrep bat fzf tree-sitter tree-sitter-cli python-pynvim go unzip
 
 ## Librewolf
 
-Place the `user.js` file in `~/.config/librewolf/librewolf/*.default-release/` (`install.sh` takes care of that), and restart the browser.
+Place the `user.js` file in `$HOME/.config/librewolf/librewolf/*.default-release/` (`install.sh` takes care of that), and restart the browser.
 
 Add the following line to the `My Filters` tab in uBlock Origin to disable the `Sign in with Google` popup.
 ```
