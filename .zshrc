@@ -57,6 +57,9 @@ bindkey '^[[3~' delete-char
 # Ctrl + S to delete from cursor to end of line
 bindkey '^S' kill-line
 
+# disable Ctrl+P so you can detach from podman/docker containers
+bindkey -r '^P'
+
 # use the default cursor specified by the terminal emulator
 custom-cursor-reset() {
     echo -ne '\e[0 q'
