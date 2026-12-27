@@ -6,34 +6,38 @@ enable_sounds = false
 enable_volume_sounds = false
 
 [bar.default]
-background_opacity = 0.0
-capsule = true
+background_opacity = 0.9999999776482582
+capsule = false
+capsule_border_width = 0.0
 capsule_fill = "on_primary"
 capsule_padding = 7.0
 capsule_radius = 6
-capsule_thickness = 0.9499999824911356
-center = [ "clock" ]
+capsule_thickness = 0.9999999813735485
+center = [ "clock", "tray" ]
+concave_edge_corners = false
 contact_shadow = true
-end = [ "tray", "group:g1", "volume", "battery", "bluetooth", "network" ]
+end = [ "group:g1", "volume", "battery", "bluetooth", "network" ]
 font_scale = 1.0999999828636646
-margin_edge = 12
-margin_ends = 30
+hover_highlight = false
+margin_edge = 10
+margin_ends = 20
 margin_opposite_edge = 0
-padding = 6
+padding = 14
 radius = 8
 scale = 1.2000000104308128
-shadow = false
+shadow = true
+show_on_workspace_switch = false
 start = [ "workspaces" ]
 thickness = 35
-widget_spacing = 10
+widget_spacing = 15
 
     [[bar.default.capsule_group]]
     accordion = false
     accordion_direction = "end"
     border = "#D3869B"
-    border_width = 1.0
+    border_width = 0.0
     enabled = true
-    fill = "on_primary"
+    fill = "surface"
     id = "g1"
     members = [ "custom_button_2", "media" ]
     opacity = 1.0
@@ -43,6 +47,7 @@ widget_spacing = 10
 [calendar]
 
 [control_center]
+hidden_tabs = [ "screen-time" ]
 show_session_button = false
 sidebar = "full"
 sidebar_section = "full"
@@ -51,10 +56,10 @@ sidebar_section = "full"
     show_events_card = false
 
     [[control_center.shortcuts]]
-    type = "caffeine"
+    type = "mic_mute"
 
     [[control_center.shortcuts]]
-    type = "mic_mute"
+    type = "caffeine"
 
     [[control_center.shortcuts]]
     type = "notification"
@@ -64,6 +69,17 @@ sidebar_section = "full"
 
     [[control_center.shortcuts]]
     type = "session"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
 
 [idle]
 behavior_order = [ "lock", "screen-off" ]
@@ -85,7 +101,13 @@ transition = [ "disc", "fade", "honeycomb", "stripes", "wipe", "zoom" ]
 [lockscreen_widgets]
 enabled = true
 schema_version = 2
-widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2", "lockscreen-login-box@eDP-1" ]
+widget_order = [
+    "lockscreen-login-box@HDMI-A-1",
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-login-box@DP-3",
+    "lockscreen-login-box@WL-1"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -115,18 +137,49 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2", "
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
+        show_weather = true
 
-    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-3"]
     box_height = 196.0
     box_width = 810.0
-    cx = 1163.5
-    cy = 1088.4093017578125
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-3"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 70.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
     output = "HDMI-A-1"
-    placement_height = 1309.0
-    placement_width = 2327.0
+    placement_height = 1080.0
+    placement_width = 1920.0
     rotation = 0.0
     type = "login_box"
 
@@ -142,14 +195,45 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2", "
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@WL-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 622.0
+    cy = 1006.5084228515625
+    output = "WL-1"
+    placement_height = 1347.0
+    placement_width = 1244.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@WL-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 70.0
     box_width = 400.0
-    cx = 959.99993896484375
+    cx = 959.9999389648438
     cy = 764.0
     output = "eDP-1"
     placement_height = 1080.0
@@ -169,15 +253,17 @@ widget_order = [ "lockscreen-login-box@HDMI-A-1", "lockscreen-login-box@DP-2", "
         show_keyboard_layout = false
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = false
         show_session_buttons = true
         show_unlock_hint = false
+        show_weather = true
 
 [nightlight]
 temperature_day = 6200
 
 [notification]
-background_opacity = 0.99999997764825821
+background_opacity = 0.9999999776482582
 border_color = "tertiary"
 border_width = 1.5
 follow_focused_output = true
@@ -185,13 +271,16 @@ offset_y = 20
 position = "top_center"
 
 [osd]
-background_opacity = 0.99999997764825821
+background_opacity = 0.9999999776482582
 border_color = "tertiary"
 border_width = 1.5
 follow_focused_output = true
 
+    [osd.kinds]
+    privacy = false
+
 [plugins]
-enabled = []
+enabled = [ "rsmendes/wallpaper-brightness" ]
 
 [shell]
 avatar_path = "/home/simon/hdd/wallpapers/GANOO.png"
@@ -286,31 +375,42 @@ wallpaper_scheme = "soft"
 
 [wallpaper]
 directory = "/home/simon/hdd/wallpapers"
+favorite = []
 transition_on_startup = true
 
     [wallpaper.default]
-    path = "/home/simon/hdd/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
+    path = "/home/simon/hdd/wallpapers/games/elder-scrolls/skyrim-snow.jpg"
 
     [wallpaper.last]
-    path = "/home/simon/hdd/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
+    path = "/home/simon/hdd/wallpapers/games/elder-scrolls/skyrim-snow.jpg"
 
     [wallpaper.monitors.DP-2]
-    path = "/home/simon/hdd/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
+    path = "/home/simon/hdd/wallpapers/games/elder-scrolls/skyrim-snow.jpg"
+
+    [wallpaper.monitors.DP-3]
+    path = "/home/simon/hdd/wallpapers/games/elder-scrolls/skyrim-snow.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/simon/hdd/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
+    path = "/home/simon/hdd/wallpapers/games/elder-scrolls/skyrim-snow.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/simon/hdd/wallpapers/Games/Elder Scrolls/skyrim-tundra.jpg"
+    path = "/home/simon/hdd/wallpapers/games/elder-scrolls/skyrim-snow.jpg"
 
 [weather]
 enabled = false
 refresh_minutes = 60
 
 [widget.audio_visualizer]
+bands = 3
+centered = false
 color_1 = "tertiary"
 color_2 = "tertiary"
+mirrored = false
 show_when_idle = true
+width = 20
+
+    [widget.audio_visualizer.actions]
+    left = "panel-open control-center media"
 
 [widget.battery]
 capsule_border = "secondary"
