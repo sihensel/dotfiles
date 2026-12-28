@@ -3,7 +3,7 @@
 # creates symbolic links for my dotfiles so all files can stay in the dotfiles folder
 # WARNING: this script will overwrite existing files
 
-dot_dir="$HOME/dotfiles"   # FULL path to the repo
+dot_dir="$HOME/github/dotfiles"   # FULL path to the repo
 
 # see https://archive.md/TRzn4
 while getopts ":p:" opt; do
@@ -34,7 +34,7 @@ cd "$HOME" || exit 1
 
 # start creating symlinks
 # files in $HOME
-for i in .tigrc .zshrc .zshenv .zsh-alias
+for i in .gitconfig .tigrc .zshrc .zshenv .zsh-alias
 do
     if [ -f "$i" ]; then
         rm -f "$i"

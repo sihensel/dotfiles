@@ -1,0 +1,103 @@
+[alias]
+    ignored = !git ls-files -v | grep "^[[:lower:]]"
+
+[commit]
+    verbose = true
+
+[core]
+    editor = nvim
+    excludesfile = ~/.gitignore
+    pager = delta
+
+[delta]
+    # install the git-delta package
+    dark = true
+    hunk-header-style = omit
+    keep-plus-minus-markers = true
+    line-numbers = false
+    navigate = true
+    paging = always
+    side-by-side = false
+
+    # theming
+    # see https://github.com/dandavison/delta/blob/main/themes.gitconfig
+    syntax-theme = none
+    true-color = always
+    file-added-label = [+]
+    file-copied-label = [==]
+    file-modified-label = [M]
+    file-removed-label = [-]
+    file-renamed-label = [->]
+    file-style = blue bold
+    file-decoration-style = blue box ul
+    minus-style = red
+    minus-emph-style = syntax red
+    plus-style = green
+    plus-emph-style = syntax olive
+    # change highlighting for moved lines, requires diff.colorMoved = default
+    # run 'delta --show-colors' to get all available colors
+    map-styles = bold purple => syntax darkmagenta, bold cyan => syntax darkcyan
+
+[diff]
+    algorithm = histogram
+    colorMoved = default
+    mnemonicPrefix = true
+    renames = true
+
+[fetch]
+    all = true
+    prune = true
+    pruneTags = true
+
+[help]
+    autocorrect = prompt
+
+[http]
+    postBuffer = 157286400
+
+[init]
+    defaultBranch = main
+
+[interactive]
+    diffFilter = delta --color-only
+
+[log]
+    decorate = short
+
+[merge]
+    conflictStyle = zdiff3
+
+[pager]
+    diff = delta
+    log = delta
+    show = delta
+
+[push]
+    autoSetupRemote = true
+    default = simple
+    followTags = true
+
+[rebase]
+    autoSquash = true
+    autoStash = true
+    updateRefs = true
+
+[status]
+    showStash = true
+
+[tag]
+    sort = version:refname
+
+[user]
+    useConfigOnly = true
+
+# personal repos
+[includeIf "gitdir:~/github/"]
+    path = ~/github/.gitconfig
+
+# work repos
+[includeIf "gitdir:~/cloud/"]
+    path = ~/cloud/.gitconfig   
+
+[includeIf "gitdir:~/opendev/"]
+    path = ~/opendev/.gitconfig

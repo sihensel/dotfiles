@@ -36,6 +36,20 @@ There is no wallpaper included, you can set one via Noctalia.
 > See the [user-dirs.dirs](./user-dirs.dirs) file for details.
 
 
+## .gitconfig
+
+User settings are loaded via `includeIf` directives from the specified directories.
+Place a `.gitconfig` with relevant config options in applicable directories, they will apply recursively to all repositories within.
+
+```ini
+[gitreview]
+    username = pgriffin
+[user]
+    email = peter@griffin.com
+    name = Peter Griffin
+```
+
+
 ## Configure Neovim Plugins
 
 Plugins are managed via [Lazy.nvim](https://github.com/folke/lazy.nvim), which installs itself and all plugins automatically.
