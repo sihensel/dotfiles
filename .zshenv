@@ -1,6 +1,5 @@
 # set PATH,typeset makes sure all entires are unique
 typeset -U path PATH
-path=(/usr/share/git/diff-highlight $path)
 path=($HOME/go/bin $path)
 path=($HOME/.local/bin $path)
 export PATH
@@ -16,3 +15,6 @@ export READER="$BROWSER"
 
 export BAT_THEME="gruvbox-dark"
 export GPG_TTY="$TTY"
+
+# check the manpage of less for an explanation of each option
+export LESS="-RImn"
