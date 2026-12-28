@@ -94,7 +94,7 @@ zstyle ':vcs_info:git:*' formats '%b '   # show the git branch
 if [[ $EUID = 0 ]]; then
     PROMPT='%F{red}ROOT %2~%f # '
 else
-    PROMPT='%F{magenta}%2~%f %F{cyan}${vcs_info_msg_0_}%f%F{red}${OS_CLOUD:+$OS_CLOUD }%f$ '
+    PROMPT='%F{magenta}%2~%f %F{cyan}${vcs_info_msg_0_}%f%F{yellow}${OS_CLOUD:+$OS_CLOUD }%f% %(?..%F{red}%? %f)$ '
 fi
 
 
